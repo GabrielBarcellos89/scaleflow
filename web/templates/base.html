@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ app_name }}{% endblock %}</title>
+    <link rel="icon" href="/static/img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/static/img/favicon-32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/static/img/favicon-180.png">
+    <link rel="stylesheet" href="/static/css/theme.css">
+    <script src="https://unpkg.com/htmx.org@2.0.3" defer></script>
+</head>
+<body>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <header class="mobile-topbar">
+        <label for="nav-toggle" class="nav-toggle-btn" aria-label="Abrir menu">&#9776;</label>
+        <img class="mobile-brand" src="/static/img/favicon-180.png" alt="{{ app_name }}">
+        <span class="mobile-brand-text">Scale<span class="accent">Flow</span></span>
+    </header>
+    <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <img class="brand" src="/static/img/logo_scaleflow.png" alt="{{ app_name }}">
+            <nav>
+                {% for key, label, somente_admin, rota in nav_items %}
+                    {% if not somente_admin or usuario.perfil == "Administrador" %}
+                        <a class="nav-link{% if active_nav == key %} active{% endif %}" href="{{ rota }}">{{ label }}</a>
+                    {% endif %}
+                {% endfor %}
+            </nav>
+            <div class="spacer"></div>
+            <div class="rodape">
+                <p class="nome">{{ usuario.nome }}</p>
+                <p class="perfil">{{ usuario.perfil }}</p>
+                <form method="post" action="/logout">
+                    <button type="submit">Sair</button>
+                </form>
+            </div>
+        </aside>
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <div id="modal-container"></div>
+</body>
+</html>

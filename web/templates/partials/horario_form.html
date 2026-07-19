@@ -1,0 +1,25 @@
+<div class="modal-overlay" onclick="if(event.target===this){this.remove()}">
+    <div class="modal-box">
+        <h2>{{ "Editar horário" if horario else "Novo horário" }}</h2>
+        {% if erro %}<p class="erro-form">{{ erro }}</p>{% endif %}
+        <form hx-{{ "put" if horario and horario.id else "post" }}="{{ ('/horarios/' ~ horario.id) if horario and horario.id else '/horarios' }}"
+              hx-target="#modal-container" hx-swap="innerHTML">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="codigo">Código</label>
+            <input type="text" id="codigo" name="codigo" value="{{ horario.codigo if horario else '' }}" required autofocus>
+            <label for="entrada">Entrada</label>
+            <input type="time" id="entrada" name="entrada" value="{{ horario.entrada if horario else '' }}" required>
+            <label for="saida_almoco">Saída almoço</label>
+            <input type="time" id="saida_almoco" name="saida_almoco" value="{{ horario.saida_almoco if horario else '' }}" required>
+            <label for="retorno_almoco">Retorno almoço</label>
+            <input type="time" id="retorno_almoco" name="retorno_almoco" value="{{ horario.retorno_almoco if horario else '' }}" required>
+            <label for="saida">Saída</label>
+            <input type="time" id="saida" name="saida" value="{{ horario.saida if horario else '' }}" required>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary"
+                        onclick="document.getElementById('modal-container').innerHTML=''">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>

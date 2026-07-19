@@ -1,0 +1,104 @@
+<div class="modal-overlay" onclick="if(event.target===this){this.remove()}">
+    <div class="modal-box">
+        <h2>{{ "Editar funcionário" if funcionario else "Novo funcionário" }}</h2>
+        {% if erro %}<p class="erro-form">{{ erro }}</p>{% endif %}
+        <form hx-{{ "put" if funcionario and funcionario.id else "post" }}="{{ ('/funcionarios/' ~ funcionario.id) if funcionario and funcionario.id else '/funcionarios' }}"
+              hx-target="#modal-container" hx-swap="innerHTML">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" value="{{ funcionario.nome if funcionario else '' }}" required autofocus>
+
+            <label for="matricula">Matrícula</label>
+            <input type="text" id="matricula" name="matricula" value="{{ funcionario.matricula if funcionario and funcionario.matricula else '' }}">
+
+            <label for="funcao_id">Função</label>
+            <select id="funcao_id" name="funcao_id" required onchange="atualizarCamposHorario()">
+                {% for fc in funcoes %}
+                <option value="{{ fc.id }}" {% if funcionario and funcionario.funcao_id == fc.id %}selected{% endif %}>{{ fc.nome }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="data_admissao">Data de admissão</label>
+            <input type="date" id="data_admissao" name="data_admissao" value="{{ funcionario.data_admissao if funcionario and funcionario.data_admissao else '' }}">
+
+            <label for="situacao">Situação</label>
+            <select id="situacao" name="situacao">
+                {% for s in situacoes %}
+                <option value="{{ s }}" {% if (funcionario and funcionario.situacao == s) or (not funcionario and s == "Ativo") %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+
+            <div class="checkbox-row">
+                <input type="checkbox" id="participa_rodizio" name="participa_rodizio"
+                       onchange="atualizarCamposHorario()"
+                       {% if not funcionario or funcionario.participa_rodizio %}checked{% endif %}>
+                <label for="participa_rodizio">Participa do rodízio</label>
+            </div>
+
+            <div id="horario-preferencial-row">
+                <label for="horario_preferencial_id">Horário principal (fixo, fora do rodízio)</label>
+                <select id="horario_preferencial_id" name="horario_preferencial_id">
+                    <option value="">— nenhum —</option>
+                    {% for h in horarios %}
+                    <option value="{{ h.id }}" {% if funcionario and funcionario.horario_preferencial_id == h.id %}selected{% endif %}>
+                        {{ h.codigo }} ({{ h.entrada }}-{{ h.saida }}, almoço {{ h.saida_almoco }}-{{ h.retorno_almoco }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div id="horarios-elegiveis-row">
+                <label>Horários que concorre no rodízio</label>
+                {% for h in horarios %}
+                <div class="checkbox-row">
+                    <input type="checkbox" id="horario_elegivel_{{ h.id }}" name="horarios_elegiveis" value="{{ h.id }}"
+                           {% if h.id in horarios_elegiveis_ids %}checked{% endif %}>
+                    <label for="horario_elegivel_{{ h.id }}">
+                        {{ h.codigo }} ({{ h.entrada }}-{{ h.saida }}, almoço {{ h.saida_almoco }}-{{ h.retorno_almoco }})
+                    </label>
+                </div>
+                {% endfor %}
+                <p class="dica-grade">Deixe tudo desmarcado pra concorrer a todos os horários.</p>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" id="pode_abrir" name="pode_abrir"
+                       {% if funcionario and funcionario.pode_abrir %}checked{% endif %}>
+                <label for="pode_abrir">Pode abrir a loja</label>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="pode_fechar" name="pode_fechar"
+                       {% if funcionario and funcionario.pode_fechar %}checked{% endif %}>
+                <label for="pode_fechar">Pode fechar a loja</label>
+            </div>
+
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" name="observacoes" rows="2">{{ funcionario.observacoes if funcionario and funcionario.observacoes else '' }}</textarea>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary"
+                        onclick="document.getElementById('modal-container').innerHTML=''">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    (function() {
+        var TECNICO_SERVICO_FUNCAO_ID = {{ "null" if tecnico_servico_funcao_id is none else tecnico_servico_funcao_id }};
+
+        window.atualizarCamposHorario = function() {
+            var participa = document.getElementById("participa_rodizio").checked;
+            var funcaoId = parseInt(document.getElementById("funcao_id").value, 10);
+            var ehTecnicoServico = funcaoId === TECNICO_SERVICO_FUNCAO_ID;
+
+            document.getElementById("horario-preferencial-row").style.display = participa ? "none" : "block";
+
+            var elegiveisRow = document.getElementById("horarios-elegiveis-row");
+            elegiveisRow.style.display = (participa && !ehTecnicoServico) ? "block" : "none";
+        };
+
+        window.atualizarCamposHorario();
+    })();
+</script>

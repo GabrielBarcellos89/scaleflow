@@ -1,0 +1,24 @@
+[Unit]
+Description=ScaleFlow Web (FastAPI/Uvicorn)
+After=network.target
+
+[Service]
+Type=simple
+# Troque pelo usuário do sistema que deve rodar o serviço (não use root).
+User=scaleflow
+# Caminho absoluto da raiz do projeto no servidor (pasta que contém app/, web/, main.py).
+WorkingDirectory=/caminho/para/scaleflow
+# Fica FORA da pasta do projeto de propósito: toda vez que você extrai um
+# zip novo por cima de /caminho/para/scaleflow, esse arquivo não é tocado.
+EnvironmentFile=/etc/scaleflow/scaleflow-web.env
+# Um único worker: SQLite não se beneficia de múltiplos processos aqui e
+# isso evita contenção de escrita desnecessária (ver web/README.md).
+# --host 0.0.0.0 escuta em todas as interfaces (necessário pra acessar via
+# IP da rede local, ex: 10.20.0.3:5200 — 127.0.0.1 só aceitaria conexões
+# vindas do próprio servidor).
+ExecStart=/caminho/para/scaleflow/.venv/bin/uvicorn web.main:app --host 0.0.0.0 --port 5200 --workers 1
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

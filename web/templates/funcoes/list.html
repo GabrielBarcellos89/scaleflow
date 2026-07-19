@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set active_nav = "funcoes" %}
+{% block title %}{{ app_name }} — Funções{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="titulo">Funções</h1>
+    <button class="btn btn-primary" hx-get="/funcoes/novo" hx-target="#modal-container" hx-swap="innerHTML">
+        + Nova função
+    </button>
+</div>
+
+<table class="tabela">
+    <thead>
+        <tr><th>Nome</th><th>Cor</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+        {% for f in funcoes %}
+        <tr>
+            <td>{{ f.nome }}</td>
+            <td><span class="swatch" style="background-color: {{ f.cor_hex }};"></span></td>
+            <td>
+                <div class="acoes">
+                    <button class="btn btn-secondary"
+                            hx-get="/funcoes/{{ f.id }}/editar"
+                            hx-target="#modal-container" hx-swap="innerHTML">Editar</button>
+                    <button class="btn btn-secondary"
+                            hx-delete="/funcoes/{{ f.id }}"
+                            hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}'
+                            hx-confirm="Excluir a função &quot;{{ f.nome }}&quot;?">Excluir</button>
+                </div>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="mensagem-vazia">Nenhuma função cadastrada.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

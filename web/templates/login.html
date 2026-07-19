@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ app_name }} — Login</title>
+    <link rel="icon" href="/static/img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/static/img/favicon-32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/static/img/favicon-180.png">
+    <link rel="stylesheet" href="/static/css/theme.css">
+</head>
+<body class="login-root">
+    <div class="login-card">
+        <img class="logo" src="/static/img/logo_scaleflow.png" alt="{{ app_name }}">
+        <p class="slogan">{{ app_slogan_linha1 }}<br>{{ app_slogan_linha2 }}</p>
+
+        {% if erro %}
+            <p class="erro">{{ erro }}</p>
+        {% endif %}
+
+        <form method="post" action="/login">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="text" name="usuario" placeholder="Usuário" autofocus required>
+            <input type="password" name="senha" placeholder="Senha" required>
+            <button class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+        <p class="esqueceu">Esqueceu sua senha?</p>
+
+        <p class="credito">
+            Desenvolvido por {{ desenvolvedor_nome }} — {{ desenvolvedor_org }}<br>
+            <a href="{{ desenvolvedor_url }}" target="_blank" rel="noopener">{{ desenvolvedor_url }}</a>
+        </p>
+    </div>
+</body>
+</html>

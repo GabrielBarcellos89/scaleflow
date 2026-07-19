@@ -1,0 +1,27 @@
+<div class="modal-overlay" onclick="if(event.target===this){this.remove()}">
+    <div class="modal-box">
+        <h2>Alterar atribuição</h2>
+        <form hx-post="/escalas/celula/{{ escala_funcionario_id }}"
+              hx-target="#modal-container" hx-swap="innerHTML">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="inicio" value="{{ inicio }}">
+            <input type="hidden" name="semanas" value="{{ semanas }}">
+
+            <label for="novo_horario_id">Novo horário (vale a semana toda)</label>
+            <select id="novo_horario_id" name="novo_horario_id" autofocus>
+                <option value="" {% if not registro or registro.folga %}selected{% endif %}>Folga / Férias</option>
+                {% for h in horarios %}
+                <option value="{{ h.id }}" {% if registro and registro.horario_id == h.id %}selected{% endif %}>
+                    {{ h.codigo }} ({{ h.entrada }}-{{ h.saida }}, almoço {{ h.saida_almoco }}-{{ h.retorno_almoco }})
+                </option>
+                {% endfor %}
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary"
+                        onclick="document.getElementById('modal-container').innerHTML=''">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>

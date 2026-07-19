@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% set active_nav = "ferias" %}
+{% block title %}{{ app_name }} — Férias{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="titulo">Férias</h1>
+    <button class="btn btn-primary" hx-get="/ferias/novo" hx-target="#modal-container" hx-swap="innerHTML">
+        + Cadastrar férias
+    </button>
+</div>
+
+<table class="tabela">
+    <thead>
+        <tr><th>Funcionário</th><th>Início</th><th>Fim</th><th>Observação</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+        {% for r in registros %}
+        <tr>
+            <td>{{ r.funcionario_nome }}</td>
+            <td>{{ r.data_inicio[8:10] }}/{{ r.data_inicio[5:7] }}/{{ r.data_inicio[0:4] }}</td>
+            <td>{{ r.data_fim[8:10] }}/{{ r.data_fim[5:7] }}/{{ r.data_fim[0:4] }}</td>
+            <td>{{ r.observacao or "-" }}</td>
+            <td>
+                <button class="btn btn-secondary"
+                        hx-delete="/ferias/{{ r.id }}"
+                        hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}'
+                        hx-confirm="Remover este período de férias?">Remover</button>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="mensagem-vazia">Nenhum período de férias cadastrado.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

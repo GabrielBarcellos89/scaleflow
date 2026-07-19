@@ -1,0 +1,10 @@
+<div class="modal-overlay" onclick="if(event.target===this){this.remove()}">
+    <div class="modal-box">
+        <h2>{{ titulo }}</h2>
+        <p>{{ mensagem }}</p>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-primary"
+                    onclick="document.getElementById('modal-container').innerHTML=''">OK</button>
+        </div>
+    </div>
+</div>

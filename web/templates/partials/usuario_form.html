@@ -1,0 +1,31 @@
+<div class="modal-overlay" onclick="if(event.target===this){this.remove()}">
+    <div class="modal-box">
+        <h2>Novo usuário</h2>
+        {% if erro %}<p class="erro-form">{{ erro }}</p>{% endif %}
+        <form hx-post="/usuarios" hx-target="#modal-container" hx-swap="innerHTML">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" required autofocus>
+
+            <label for="login">Usuário</label>
+            <input type="text" id="login" name="login" required>
+
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" required>
+
+            <label for="perfil">Perfil</label>
+            <select id="perfil" name="perfil">
+                {% for p in perfis %}
+                <option value="{{ p }}">{{ p }}</option>
+                {% endfor %}
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary"
+                        onclick="document.getElementById('modal-container').innerHTML=''">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>

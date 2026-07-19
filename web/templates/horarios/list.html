@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set active_nav = "horarios" %}
+{% block title %}{{ app_name }} — Horários{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="titulo">Horários</h1>
+    <button class="btn btn-primary" hx-get="/horarios/novo" hx-target="#modal-container" hx-swap="innerHTML">
+        + Novo horário
+    </button>
+</div>
+
+<table class="tabela">
+    <thead>
+        <tr><th>Código</th><th>Entrada</th><th>Saída almoço</th><th>Retorno</th><th>Saída</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+        {% for h in horarios %}
+        <tr>
+            <td>{{ h.codigo }}</td>
+            <td>{{ h.entrada }}</td>
+            <td>{{ h.saida_almoco }}</td>
+            <td>{{ h.retorno_almoco }}</td>
+            <td>{{ h.saida }}</td>
+            <td>
+                <div class="acoes">
+                    <button class="btn btn-secondary"
+                            hx-get="/horarios/{{ h.id }}/editar"
+                            hx-target="#modal-container" hx-swap="innerHTML">Editar</button>
+                    <button class="btn btn-secondary"
+                            hx-delete="/horarios/{{ h.id }}"
+                            hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}'
+                            hx-confirm="Excluir o horário &quot;{{ h.codigo }}&quot;?">Excluir</button>
+                </div>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="mensagem-vazia">Nenhum horário cadastrado.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

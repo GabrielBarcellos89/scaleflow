@@ -1,0 +1,31 @@
+<div class="modal-overlay" onclick="if(event.target===this){this.remove()}">
+    <div class="modal-box">
+        <h2>Cadastrar férias</h2>
+        {% if erro %}<p class="erro-form">{{ erro }}</p>{% endif %}
+        <form hx-post="/ferias" hx-target="#modal-container" hx-swap="innerHTML">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label for="funcionario_id">Funcionário</label>
+            <select id="funcionario_id" name="funcionario_id" required autofocus>
+                {% for f in funcionarios %}
+                <option value="{{ f.id }}">{{ f.nome }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="data_inicio">Início</label>
+            <input type="date" id="data_inicio" name="data_inicio" value="{{ data_inicio_padrao }}" required>
+
+            <label for="data_fim">Fim</label>
+            <input type="date" id="data_fim" name="data_fim" value="{{ data_fim_padrao }}" required>
+
+            <label for="observacao">Observação</label>
+            <input type="text" id="observacao" name="observacao" placeholder="Opcional">
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary"
+                        onclick="document.getElementById('modal-container').innerHTML=''">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>

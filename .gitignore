@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Segredos e config local — nunca commitar
+web/.env
+
+# Banco de dados local (dados reais da loja)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Fontes brutas de imagem (pré-processamento) — o app só usa as versões
+# finais já tratadas (logo_scaleflow.png, banner_pdf.png).
+app/resources/Logo ScaleFlow.png
+app/resources/novo logoscaleflow.png
+app/resources/banner_pdf_original.png
+
+# Artefatos de build/deploy locais
+_staging_zip/
+*.zip
+preview_*.png

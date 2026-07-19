@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% set active_nav = "funcionarios" %}
+{% block title %}{{ app_name }} — Funcionários{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="titulo">Funcionários</h1>
+    {% if usuario.perfil == "Administrador" %}
+    <button class="btn btn-primary" hx-get="/funcionarios/novo" hx-target="#modal-container" hx-swap="innerHTML">
+        + Novo funcionário
+    </button>
+    {% endif %}
+</div>
+
+<table class="tabela">
+    <thead>
+        <tr>
+            <th>Nome</th><th>Função</th><th>Situação</th><th>Abre/Fecha</th><th>Rodízio</th>
+            {% if usuario.perfil == "Administrador" %}<th>Ações</th>{% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for f in funcionarios %}
+        <tr>
+            <td>{{ f.nome }}</td>
+            <td><span class="badge-funcao" style="background-color: {{ f.cor_hex }};">{{ f.funcao_nome }}</span></td>
+            <td>{{ f.situacao }}</td>
+            <td>
+                {%- set af = [] -%}
+                {%- if f.pode_abrir %}{% set _ = af.append("Abre") %}{% endif -%}
+                {%- if f.pode_fechar %}{% set _ = af.append("Fecha") %}{% endif -%}
+                {{ af|join(", ") if af else "-" }}
+            </td>
+            <td>{{ "Sim" if f.participa_rodizio else "Não" }}</td>
+            {% if usuario.perfil == "Administrador" %}
+            <td>
+                <div class="acoes">
+                    <button class="btn btn-secondary"
+                            hx-get="/funcionarios/{{ f.id }}/editar"
+                            hx-target="#modal-container" hx-swap="innerHTML">Editar</button>
+                    <button class="btn btn-secondary"
+                            hx-delete="/funcionarios/{{ f.id }}"
+                            hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}'
+                            hx-confirm="Excluir &quot;{{ f.nome }}&quot;?">Excluir</button>
+                </div>
+            </td>
+            {% endif %}
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="mensagem-vazia">Nenhum funcionário cadastrado.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

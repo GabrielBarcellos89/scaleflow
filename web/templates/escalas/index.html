@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% set active_nav = "escalas" %}
+{% block title %}{{ app_name }} — Escalas{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="titulo">Escalas</h1>
+</div>
+
+<form class="escalas-toolbar">
+    <label class="inline-label">Semana inicial</label>
+    <select name="inicio" class="inline-select">
+        {% for seg in opcoes_semana %}
+        <option value="{{ seg.isoformat() }}" {% if seg == data_inicio %}selected{% endif %}>
+            Semana de {{ seg.strftime("%d/%m/%Y") }}
+        </option>
+        {% endfor %}
+    </select>
+    <label class="inline-label">Semanas</label>
+    <input type="number" name="semanas" class="inline-select numero-semanas" min="1" max="12" value="{{ num_semanas }}">
+    <button type="submit" formmethod="get" formaction="/escalas" class="btn btn-secondary">Carregar</button>
+    <button type="submit" formmethod="post" formaction="/escalas/gerar" class="btn btn-primary">
+        Gerar escala
+    </button>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if escala %}
+    <a class="btn btn-secondary" href="/escalas/{{ escala.id }}/export/pdf">Exportar PDF</a>
+    <a class="btn btn-secondary" href="/escalas/{{ escala.id }}/export/excel">Exportar Excel</a>
+    {% endif %}
+</form>
+
+{% if avisos %}
+<div class="card aviso-card">
+    {% for a in avisos %}
+    <p class="aviso-linha">{{ a }}</p>
+    {% endfor %}
+</div>
+{% elif escala and escala.indice_justica is not none %}
+{% set di = escala.data_inicio %}{% set df = escala.data_fim %}
+<p class="subtitulo">
+    Escala de {{ di[8:10] }}/{{ di[5:7] }}/{{ di[0:4] }} a {{ df[8:10] }}/{{ df[5:7] }}/{{ df[0:4] }}.
+    Índice de justiça geral: {{ "%.1f"|format(escala.indice_justica) }}/100
+</p>
+{% endif %}
+
+{% if escala %}
+    {% for rotulo, linhas in semanas %}
+    <div class="semana-bloco">
+        <div class="semana-titulo">
+            <span>{{ rotulo }}</span>
+            <button type="button" class="btn btn-secondary btn-trocar"
+                    hx-get="/escalas/{{ escala.id }}/semana/{{ linhas[0].semana_inicio }}/trocar?inicio={{ data_inicio.isoformat() }}&semanas={{ num_semanas }}"
+                    hx-target="#modal-container" hx-swap="innerHTML">Trocar com colega</button>
+        </div>
+        <table class="tabela escala-semana">
+            <thead>
+                <tr>
+                    <th>Função</th><th>Nome</th><th>Entrada</th><th>Saída</th>
+                    <th>Entrada</th><th>Saída</th><th>Observação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in linhas %}
+                <tr class="celula-clicavel"
+                    hx-get="/escalas/celula/{{ r.id }}/editar?inicio={{ data_inicio.isoformat() }}&semanas={{ num_semanas }}"
+                    hx-target="#modal-container" hx-swap="innerHTML">
+                    <td><span class="badge-funcao" style="background-color: {{ r.cor_hex }};">{{ r.funcao_nome }}</span></td>
+                    <td>{{ r.funcionario_nome }}</td>
+                    {% if r.folga %}
+                    <td colspan="4" class="ferias-cell">FÉRIAS</td>
+                    <td>{{ r.observacao or "" }}</td>
+                    {% elif r.entrada %}
+                    <td>{{ r.entrada }}</td><td>{{ r.saida_almoco }}</td>
+                    <td>{{ r.retorno_almoco }}</td><td>{{ r.saida }}</td>
+                    <td>{{ r.observacao or "-" }}</td>
+                    {% else %}
+                    <td>-</td><td>-</td><td>-</td><td>-</td>
+                    <td>{{ r.observacao or "-" }}</td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endfor %}
+<p class="dica-grade">Dica: clique numa linha pra alterar manualmente o horário daquele colaborador na semana.</p>
+{% else %}
+<p class="mensagem-vazia">Nenhuma escala gerada pra essa semana inicial ainda.</p>
+{% endif %}
+{% endblock %}

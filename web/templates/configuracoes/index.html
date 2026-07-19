@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% set active_nav = "configuracoes" %}
+{% block title %}{{ app_name }} — Configurações{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="titulo">Configurações</h1>
+</div>
+
+<div class="card" style="margin-bottom: 18px;">
+    <p class="rotulo-config">REGRAS VIGENTES</p>
+    <p class="regras-texto">
+        Jornada máxima: {{ jornada_maxima }}h &nbsp;•&nbsp;
+        Intervalo obrigatório: {{ intervalo_obrigatorio }}h &nbsp;•&nbsp;
+        Loja: {{ loja_abertura }} às {{ loja_fechamento }}
+    </p>
+    <p class="regras-nota">
+        Ajuste destes valores requer editar app/config.py nesta versão.
+        Tela de edição via interface está no roadmap.
+    </p>
+</div>
+
+<p class="rotulo-config">LOG DE AUDITORIA (últimos 200 eventos)</p>
+<table class="tabela">
+    <thead>
+        <tr><th>Data/Hora</th><th>Usuário</th><th>Ação</th><th>Detalhes</th></tr>
+    </thead>
+    <tbody>
+        {% for e in eventos %}
+        <tr>
+            <td>{{ e.data_hora.replace("T", " ") }}</td>
+            <td>{{ e.usuario_nome or "—" }}</td>
+            <td>{{ e.acao }}</td>
+            <td>{{ e.detalhes or "" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="mensagem-vazia">Nenhum evento registrado.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

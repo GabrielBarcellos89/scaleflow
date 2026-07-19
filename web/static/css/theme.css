@@ -1,0 +1,745 @@
+/* Identidade visual do ScaleFlow — transliteração de app/theme.py pra CSS.
+   Mesmos nomes/valores de variável do QSS original, pra facilitar diff. */
+
+:root {
+    --primary-red: #E31B23;
+    --primary-red-gradient-end: #FF4747;
+    --black: #111111;
+    --white: #FFFFFF;
+    --bg-light: #F5F6F8;
+    --gray: #C8CDD5;
+    --gray-dark: #525B66;
+
+    --font-title: 'Rajdhani', 'Segoe UI', sans-serif;
+    --font-body: 'Inter', 'Segoe UI', sans-serif;
+    --font-button: 'Montserrat', 'Segoe UI', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-light);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 14px;
+}
+
+a {
+    color: inherit;
+}
+
+/* ---------- Layout raiz (sidebar + conteúdo) ---------- */
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background-color: var(--black);
+    min-width: 220px;
+    max-width: 220px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 16px 16px 16px;
+}
+
+.sidebar .brand {
+    display: block;
+    margin: 0 auto 18px auto;
+    max-width: 170px;
+    height: auto;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar .nav-link {
+    display: block;
+    color: var(--white);
+    text-decoration: none;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 13px;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #262626;
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary-red);
+    font-weight: 600;
+}
+
+.sidebar .spacer {
+    flex: 1;
+}
+
+.sidebar .rodape {
+    padding: 8px 8px 0 8px;
+}
+
+.sidebar .rodape .nome {
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 2px 0;
+}
+
+.sidebar .rodape .perfil {
+    color: #888888;
+    font-size: 10px;
+    margin: 0 0 8px 0;
+}
+
+.sidebar .rodape form {
+    margin: 0;
+}
+
+.sidebar .rodape button {
+    background: none;
+    border: none;
+    color: var(--white);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+}
+
+.sidebar .rodape button:hover {
+    background-color: #262626;
+}
+
+.content {
+    flex: 1;
+    padding: 24px 28px;
+    overflow-x: auto;
+}
+
+/* ---------- Títulos ---------- */
+.titulo {
+    font-family: var(--font-title);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--black);
+    margin: 0 0 4px 0;
+}
+
+.subtitulo {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--gray-dark);
+    margin: 0 0 18px 0;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background-color: var(--white);
+    border: 1px solid var(--gray);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.cards-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.metric-card {
+    min-width: 180px;
+}
+
+.metric-card .rotulo {
+    color: var(--gray-dark);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.metric-card .valor {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 4px 0;
+}
+
+.metric-card .legenda {
+    color: var(--gray-dark);
+    font-size: 10px;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+    display: inline-block;
+    font-family: var(--font-button);
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-red);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-red-gradient-end);
+}
+
+.btn-primary:active {
+    background-color: #C4151B;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--gray-dark);
+    border: 1px solid var(--gray);
+}
+
+/* ---------- Campos de entrada ---------- */
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input[type="color"],
+select,
+textarea {
+    background-color: var(--white);
+    border: 1px solid var(--gray);
+    border-radius: 6px;
+    padding: 9px 10px;
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 13px;
+    width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-red);
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    color: var(--gray-dark);
+    margin: 10px 0 4px 0;
+}
+
+/* ---------- Tabelas ---------- */
+table.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+    border: 1px solid var(--gray);
+}
+
+table.tabela th {
+    background-color: var(--bg-light);
+    color: var(--gray-dark);
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: 600;
+    font-size: 12px;
+    border-bottom: 1px solid var(--gray);
+}
+
+table.tabela td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--gray);
+    font-size: 13px;
+}
+
+/* ---------- Cabeçalho de página (título + ação) ---------- */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.page-header .titulo {
+    margin: 0;
+}
+
+/* ---------- Ações em linha de tabela ---------- */
+table.tabela .acoes {
+    display: flex;
+    gap: 8px;
+}
+
+table.tabela .acoes .btn {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.swatch {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid var(--gray);
+    vertical-align: middle;
+}
+
+.badge-funcao {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mensagem-vazia {
+    color: var(--gray-dark);
+    font-size: 13px;
+    padding: 16px 0;
+}
+
+.erro-form {
+    color: #E74C3C;
+    font-size: 12px;
+    margin: -6px 0 10px 0;
+}
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal-box {
+    background: var(--white);
+    border-radius: 10px;
+    width: 380px;
+    max-width: 92vw;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 24px 24px 20px 24px;
+}
+
+.modal-box h2 {
+    font-family: var(--font-title);
+    font-size: 18px;
+    margin: 0 0 14px 0;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.checkbox-row input {
+    width: auto;
+}
+
+.checkbox-row label {
+    margin: 0;
+    color: var(--black);
+    font-size: 13px;
+}
+
+/* ---------- Escalas ---------- */
+.escalas-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.inline-label {
+    display: inline;
+    margin: 0;
+    font-size: 13px;
+    color: var(--black);
+}
+
+.inline-select {
+    width: auto;
+    display: inline-block;
+}
+
+.numero-semanas {
+    width: 70px;
+}
+
+.aviso-card {
+    border-color: #F39C12;
+    margin-bottom: 14px;
+}
+
+.aviso-linha {
+    margin: 4px 0;
+    font-size: 12px;
+    color: var(--gray-dark);
+}
+
+.confirmar-actions {
+    justify-content: flex-start;
+}
+
+.semana-bloco {
+    margin-bottom: 18px;
+}
+
+.semana-titulo {
+    background-color: var(--black);
+    color: var(--white);
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 6px 6px 0 0;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.semana-titulo .btn-trocar {
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.semana-titulo .btn-trocar:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--white);
+}
+
+table.escala-semana {
+    border-radius: 0 0 6px 6px;
+    overflow: hidden;
+}
+
+table.escala-semana th,
+table.escala-semana td {
+    text-align: center;
+    font-size: 12px;
+    padding: 7px 8px;
+}
+
+table.escala-semana th:nth-child(1),
+table.escala-semana th:nth-child(2),
+table.escala-semana td:nth-child(1),
+table.escala-semana td:nth-child(2) {
+    text-align: left;
+}
+
+table.escala-semana .ferias-cell {
+    font-weight: 700;
+    color: var(--gray-dark);
+}
+
+tr.celula-clicavel {
+    cursor: pointer;
+}
+
+tr.celula-clicavel:hover td {
+    background-color: var(--bg-light);
+}
+
+.dica-grade {
+    font-size: 10px;
+    color: var(--gray-dark);
+    margin-top: 8px;
+}
+
+/* ---------- Histórico ---------- */
+.historico-layout {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.historico-lista {
+    min-width: 200px;
+    max-width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.historico-item {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--black);
+    font-size: 13px;
+}
+
+.historico-item:hover {
+    background-color: var(--white);
+}
+
+.historico-item.ativo {
+    background-color: var(--primary-red);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.historico-conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ---------- Configurações ---------- */
+.rotulo-config {
+    color: var(--gray-dark);
+    font-size: 11px;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+}
+
+.regras-texto {
+    font-size: 12px;
+    margin: 0 0 6px 0;
+}
+
+.regras-nota {
+    color: var(--gray-dark);
+    font-size: 10px;
+    margin: 0;
+}
+
+/* ---------- Tela de login ---------- */
+.login-root {
+    background-color: var(--black);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    background-color: #1A1A1A;
+    border-radius: 12px;
+    width: 380px;
+    max-width: 92vw;
+    padding: 40px 36px 32px 36px;
+}
+
+.login-card .logo {
+    display: block;
+    max-width: 290px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto 18px auto;
+}
+
+.login-card .slogan {
+    color: var(--gray);
+    font-size: 10px;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.login-card input {
+    margin-bottom: 14px;
+}
+
+.login-card .btn-primary {
+    width: 100%;
+    padding: 12px;
+    margin-top: 4px;
+}
+
+.login-card .erro {
+    color: #FF6B6B;
+    font-size: 11px;
+    text-align: center;
+    margin: 0 0 10px 0;
+}
+
+.login-card .esqueceu {
+    color: var(--gray);
+    font-size: 11px;
+    text-align: center;
+    margin-top: 14px;
+}
+
+.login-card .credito {
+    color: var(--gray-dark);
+    font-size: 9px;
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 22px;
+}
+
+.login-card .credito a {
+    color: var(--gray-dark);
+    text-decoration: none;
+}
+
+.login-card .credito a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Mobile ---------- */
+.nav-toggle {
+    display: none;
+}
+
+.mobile-topbar,
+.nav-overlay {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-topbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background-color: var(--black);
+        padding: 12px 16px;
+        position: sticky;
+        top: 0;
+        z-index: 90;
+    }
+
+    .nav-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        color: var(--white);
+        font-size: 20px;
+        line-height: 1;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .nav-toggle-btn:hover {
+        background-color: #262626;
+    }
+
+    .mobile-brand {
+        height: 32px;
+        width: 32px;
+    }
+
+    .mobile-brand-text {
+        font-family: var(--font-title);
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--white);
+    }
+
+    .mobile-brand-text .accent {
+        color: var(--primary-red);
+    }
+
+    .app-shell {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        min-width: 240px;
+        max-width: 240px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        z-index: 110;
+        overflow-y: auto;
+    }
+
+    .nav-toggle:checked ~ .app-shell .sidebar {
+        transform: translateX(0);
+    }
+
+    .nav-toggle:checked ~ .nav-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 100;
+    }
+
+    .content {
+        padding: 16px;
+    }
+
+    .cards-row {
+        gap: 10px;
+    }
+
+    .metric-card {
+        min-width: 140px;
+        flex: 1 1 140px;
+    }
+
+    .historico-layout {
+        flex-direction: column;
+    }
+
+    .historico-lista {
+        max-width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 6px;
+    }
+
+    .historico-item {
+        white-space: nowrap;
+    }
+
+    .modal-box {
+        width: 92vw;
+        padding: 20px 18px 16px 18px;
+    }
+
+    .login-card {
+        padding: 28px 22px 24px 22px;
+    }
+
+    .login-card .logo {
+        max-width: 220px;
+    }
+}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% set active_nav = "historico" %}
+{% block title %}{{ app_name }} — Histórico{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="titulo">Histórico</h1>
+</div>
+
+<div class="historico-layout">
+    <div class="historico-lista">
+        {% for e in escalas %}
+        <a class="historico-item{% if escala_atual and e.id == escala_atual.id %} ativo{% endif %}"
+           href="/historico/{{ e.id }}">{{ e.data_inicio[8:10] }}/{{ e.data_inicio[5:7] }}/{{ e.data_inicio[0:4] }}
+           a {{ e.data_fim[8:10] }}/{{ e.data_fim[5:7] }}/{{ e.data_fim[0:4] }}</a>
+        {% else %}
+        <p class="mensagem-vazia">Nenhuma escala gerada ainda.</p>
+        {% endfor %}
+    </div>
+
+    <div class="historico-conteudo">
+        {% if escala_atual %}
+            {% if escala_atual.indice_justica is not none %}
+            <p class="subtitulo">Índice de justiça geral: {{ "%.1f"|format(escala_atual.indice_justica) }}/100</p>
+            {% endif %}
+            {% for rotulo, linhas in semanas %}
+            <div class="semana-bloco">
+                <div class="semana-titulo">{{ rotulo }}</div>
+                <table class="tabela escala-semana">
+                    <thead>
+                        <tr>
+                            <th>Função</th><th>Nome</th><th>Entrada</th><th>Saída</th>
+                            <th>Entrada</th><th>Saída</th><th>Observação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in linhas %}
+                        <tr>
+                            <td><span class="badge-funcao" style="background-color: {{ r.cor_hex }};">{{ r.funcao_nome }}</span></td>
+                            <td>{{ r.funcionario_nome }}</td>
+                            {% if r.folga %}
+                            <td colspan="4" class="ferias-cell">FÉRIAS</td>
+                            <td>{{ r.observacao or "" }}</td>
+                            {% elif r.entrada %}
+                            <td>{{ r.entrada }}</td><td>{{ r.saida_almoco }}</td>
+                            <td>{{ r.retorno_almoco }}</td><td>{{ r.saida }}</td>
+                            <td>{{ r.observacao or "-" }}</td>
+                            {% else %}
+                            <td>-</td><td>-</td><td>-</td><td>-</td>
+                            <td>{{ r.observacao or "-" }}</td>
+                            {% endif %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endfor %}
+        {% else %}
+        <p class="mensagem-vazia">Selecione uma escala pra visualizar.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

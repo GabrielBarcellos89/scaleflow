@@ -1,0 +1,19 @@
+<div class="modal-overlay" onclick="if(event.target===this){this.remove()}">
+    <div class="modal-box">
+        <h2>{{ "Editar função" if funcao else "Nova função" }}</h2>
+        {% if erro %}<p class="erro-form">{{ erro }}</p>{% endif %}
+        <form hx-{{ "put" if funcao else "post" }}="{{ ('/funcoes/' ~ funcao.id) if funcao else '/funcoes' }}"
+              hx-target="#modal-container" hx-swap="innerHTML">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" value="{{ funcao.nome if funcao else '' }}" required autofocus>
+            <label for="cor_hex">Cor</label>
+            <input type="color" id="cor_hex" name="cor_hex" value="{{ funcao.cor_hex if funcao else '#3498DB' }}">
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary"
+                        onclick="document.getElementById('modal-container').innerHTML=''">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>

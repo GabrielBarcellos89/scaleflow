@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% set active_nav = "dashboard" %}
+
+{% block title %}{{ app_name }} — Dashboard{% endblock %}
+
+{% block content %}
+    <h1 class="titulo">Olá! 👋</h1>
+    <p class="subtitulo">{{ now_formatado if now_formatado else "" }}</p>
+
+    <div class="cards-row">
+        <div class="card metric-card">
+            <p class="rotulo">Funcionários</p>
+            <p class="valor" style="color: var(--primary-red);">{{ stats.ativos }}</p>
+            <p class="legenda">Ativos</p>
+        </div>
+        <div class="card metric-card">
+            <p class="rotulo">Em férias</p>
+            <p class="valor" style="color: #F39C12;">{{ stats.ferias }}</p>
+            <p class="legenda">Colaborador(es)</p>
+        </div>
+        <div class="card metric-card">
+            <p class="rotulo">Escalas geradas</p>
+            <p class="valor" style="color: #27AE60;">{{ stats.escalas }}</p>
+            <p class="legenda">No total</p>
+        </div>
+        <div class="card metric-card">
+            <p class="rotulo">Índice de justiça</p>
+            <p class="valor" style="color: #3498DB;">
+                {{ "%.0f"|format(stats.indice) if stats.indice is not none else "—" }}
+            </p>
+            <p class="legenda">Última escala</p>
+        </div>
+    </div>
+{% endblock %}

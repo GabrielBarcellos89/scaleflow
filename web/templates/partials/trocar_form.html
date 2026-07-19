@@ -1,0 +1,34 @@
+<div class="modal-overlay" onclick="if(event.target===this){this.remove()}">
+    <div class="modal-box">
+        <h2>Trocar com colega</h2>
+        {% if erro %}<p class="erro-form">{{ erro }}</p>{% endif %}
+        <form hx-post="/escalas/{{ escala_id }}/semana/{{ semana_inicio }}/trocar"
+              hx-target="#modal-container" hx-swap="innerHTML">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="inicio" value="{{ inicio }}">
+            <input type="hidden" name="semanas" value="{{ semanas }}">
+
+            <label for="funcionario_a">Funcionário</label>
+            <select id="funcionario_a" name="funcionario_a" autofocus>
+                {% for r in linhas %}
+                <option value="{{ r.id }}">{{ r.funcionario_nome }} ({{ r.funcao_nome }})</option>
+                {% endfor %}
+            </select>
+
+            <label for="funcionario_b">Trocar com</label>
+            <select id="funcionario_b" name="funcionario_b">
+                {% for r in linhas %}
+                <option value="{{ r.id }}" {% if loop.index0 == 1 %}selected{% endif %}>
+                    {{ r.funcionario_nome }} ({{ r.funcao_nome }})
+                </option>
+                {% endfor %}
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary"
+                        onclick="document.getElementById('modal-container').innerHTML=''">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Trocar</button>
+            </div>
+        </form>
+    </div>
+</div>

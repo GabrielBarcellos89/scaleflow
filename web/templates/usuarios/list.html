@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% set active_nav = "usuarios" %}
+{% block title %}{{ app_name }} — Usuários{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="titulo">Usuários</h1>
+    <button class="btn btn-primary" hx-get="/usuarios/novo" hx-target="#modal-container" hx-swap="innerHTML">
+        + Novo usuário
+    </button>
+</div>
+
+<table class="tabela">
+    <thead>
+        <tr><th>Nome</th><th>Usuário</th><th>Perfil</th><th>Status</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+        {% for u in usuarios %}
+        <tr>
+            <td>{{ u.nome }}</td>
+            <td>{{ u.usuario }}</td>
+            <td>{{ u.perfil }}</td>
+            <td>{{ "Ativo" if u.ativo else "Inativo" }}</td>
+            <td>
+                <div class="acoes">
+                    <button class="btn btn-secondary"
+                            hx-get="/usuarios/{{ u.id }}/senha"
+                            hx-target="#modal-container" hx-swap="innerHTML">Redefinir senha</button>
+                    <button class="btn btn-secondary"
+                            hx-post="/usuarios/{{ u.id }}/alternar-ativo"
+                            hx-headers='{"X-CSRF-Token": "{{ csrf_token }}"}'
+                            hx-confirm="{{ 'Inativar' if u.ativo else 'Ativar' }} o usuário &quot;{{ u.nome }}&quot;?">
+                        {{ "Inativar" if u.ativo else "Ativar" }}
+                    </button>
+                </div>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="mensagem-vazia">Nenhum usuário cadastrado.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
